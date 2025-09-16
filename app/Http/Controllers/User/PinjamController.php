@@ -46,11 +46,10 @@ class PinjamController extends Controller
         $user = auth()->user();
 
         $list = Peminjaman::query()
-            // jika nanti ada kolom user_id, ini akan bekerja duluan
+            // jika nanti ada kolom user_id , ini akan bekerja duluan
             ->when(Schema::hasColumn('peminjamans', 'user_id'), function ($q) use ($user) {
                 $q->where('user_id', $user->id);
             }, function ($q) use ($user) {
-                // fallback: cocokkan ke beberapa kemungkinan identitas
                 $q->where(function ($qq) use ($user) {
                     $qq->where('nama_peminjam', $user->name)
                         ->orWhere('nama_peminjam', $user->email);
